@@ -1,0 +1,12 @@
+{
+  "name": "crop_prediction_recomendation",
+  "version": "1.0.0",
+  "description": "AI Crop",
+  "license": "ISC",
+  "author": "Rudra Keyur",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

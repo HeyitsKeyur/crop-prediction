@@ -1,0 +1,69 @@
+crop-recommendation/
+├── README.md
+├── docker-compose.yml
+├── ml-server/
+│   ├── app.py                   # FastAPI ML server
+│   ├── train_model.py           # Training script (creates crop_model.joblib, label_encoder.joblib)
+│   ├── requirements.txt
+│   ├── crop_model.joblib        # (generated after running train_model.py)
+│   └── label_encoder.joblib     # (generated after running train_model.py)
+├── node-api/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── src/
+│   │   ├── index.js             # Express server entry
+│   │   └── routes/
+│   │       └── predict.js       # route handler
+│   └── Dockerfile
+├── frontend/
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── src/
+│   │   ├── main.jsx
+│   │   ├── App.jsx
+│   │   ├── components/
+│   │   │   └── PredictForm.jsx
+│   │   └── styles.css
+│   └── Dockerfile
+└── infra/
+    └── nginx/
+        └── nginx.conf           # optional reverse proxy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pip install -r requirements.txt
+
+
+
+python train_model.py --data path/to/your_dataset.csv
+
+
+
+
+
+
+
+Train the model
+   - Put your CSV dataset (columns: N,P,K,temperature,humidity,ph,rainfall,label) in `ml-server/`
+   - Install Python deps and train:
+     ```
+     cd ml-server
+     pip install -r requirements.txt
+     python train_model.py --data your_dataset.csv
+     ```
+   - This generates `crop_model.joblib` and `label_encoder.joblib` inside `ml-server/`
+
+2. Run ML server
